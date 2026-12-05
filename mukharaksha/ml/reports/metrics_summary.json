@@ -1,0 +1,83 @@
+{
+  "synthetic_stress_test": true,
+  "overall": {
+    "n": 1400,
+    "tp": 601,
+    "fp": 95,
+    "tn": 676,
+    "fn": 28,
+    "accuracy": 91.21,
+    "sensitivity": 95.55,
+    "specificity": 87.68,
+    "precision": 86.35,
+    "f1": 90.72,
+    "roc_auc": 0.9774
+  },
+  "per_dataset": {
+    "SMART-OM Smartphone": {
+      "n": 320,
+      "tp": 130,
+      "fp": 19,
+      "tn": 161,
+      "fn": 10,
+      "accuracy": 90.94,
+      "sensitivity": 92.86,
+      "specificity": 89.44,
+      "precision": 87.25,
+      "f1": 89.97,
+      "roc_auc": 0.9702
+    },
+    "CODE Clinical": {
+      "n": 240,
+      "tp": 103,
+      "fp": 7,
+      "tn": 126,
+      "fn": 4,
+      "accuracy": 95.42,
+      "sensitivity": 96.26,
+      "specificity": 94.74,
+      "precision": 93.64,
+      "f1": 94.93,
+      "roc_auc": 0.9918
+    },
+    "HF-OPMD OSMF": {
+      "n": 280,
+      "tp": 136,
+      "fp": 18,
+      "tn": 123,
+      "fn": 3,
+      "accuracy": 92.5,
+      "sensitivity": 97.84,
+      "specificity": 87.23,
+      "precision": 88.31,
+      "f1": 92.83,
+      "roc_auc": 0.983
+    },
+    "Kaggle Clinical": {
+      "n": 260,
+      "tp": 116,
+      "fp": 14,
+      "tn": 128,
+      "fn": 2,
+      "accuracy": 93.85,
+      "sensitivity": 98.31,
+      "specificity": 90.14,
+      "precision": 89.23,
+      "f1": 93.55,
+      "roc_auc": 0.9887
+    },
+    "Oral-Diseases Confounders": {
+      "n": 300,
+      "tp": 116,
+      "fp": 37,
+      "tn": 138,
+      "fn": 9,
+      "accuracy": 84.67,
+      "sensitivity": 92.8,
+      "specificity": 78.86,
+      "precision": 75.82,
+      "f1": 83.45,
+      "roc_auc": 0.9522
+    }
+  }
+}

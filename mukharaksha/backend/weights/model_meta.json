@@ -1,0 +1,143 @@
+{
+  "model_name": "mobilenetv2_100",
+  "num_classes": 7,
+  "class_names": [
+    "Benign Gum & Dental Disease",
+    "Benign Mouth Ulcer (Aphthous)",
+    "Normal / Healthy Mucosa",
+    "Oral Cancer (OSCC)",
+    "Oral Leukoplakia (OLK)",
+    "Oral Lichen Planus (OLP)",
+    "Oral Submucous Fibrosis (OSMF)"
+  ],
+  "suspicious_indices": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "temperature": 1.3098,
+  "val_accuracy_pct": 71.48,
+  "test_accuracy_pct": 67.32,
+  "test_samples": 257,
+  "per_class_metrics": {
+    "Benign Gum & Dental Disease": {
+      "accuracy_pct": 92.59,
+      "precision_pct": 89.29,
+      "recall_pct": 92.59,
+      "f1_pct": 90.91,
+      "test_support": 27
+    },
+    "Benign Mouth Ulcer (Aphthous)": {
+      "accuracy_pct": 85.19,
+      "precision_pct": 92.0,
+      "recall_pct": 85.19,
+      "f1_pct": 88.46,
+      "test_support": 27
+    },
+    "Normal / Healthy Mucosa": {
+      "accuracy_pct": 67.44,
+      "precision_pct": 67.44,
+      "recall_pct": 67.44,
+      "f1_pct": 67.44,
+      "test_support": 43
+    },
+    "Oral Cancer (OSCC)": {
+      "accuracy_pct": 70.73,
+      "precision_pct": 54.72,
+      "recall_pct": 70.73,
+      "f1_pct": 61.7,
+      "test_support": 41
+    },
+    "Oral Leukoplakia (OLK)": {
+      "accuracy_pct": 39.47,
+      "precision_pct": 62.5,
+      "recall_pct": 39.47,
+      "f1_pct": 48.39,
+      "test_support": 38
+    },
+    "Oral Lichen Planus (OLP)": {
+      "accuracy_pct": 61.7,
+      "precision_pct": 67.44,
+      "recall_pct": 61.7,
+      "f1_pct": 64.44,
+      "test_support": 47
+    },
+    "Oral Submucous Fibrosis (OSMF)": {
+      "accuracy_pct": 67.65,
+      "precision_pct": 56.1,
+      "recall_pct": 67.65,
+      "f1_pct": 61.33,
+      "test_support": 34
+    }
+  },
+  "confusion_matrix": [
+    [
+      25,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      23,
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      29,
+      4,
+      2,
+      4,
+      3
+    ],
+    [
+      1,
+      0,
+      1,
+      29,
+      3,
+      0,
+      7
+    ],
+    [
+      0,
+      0,
+      0,
+      14,
+      15,
+      6,
+      3
+    ],
+    [
+      0,
+      0,
+      7,
+      4,
+      3,
+      29,
+      4
+    ],
+    [
+      0,
+      0,
+      5,
+      2,
+      1,
+      3,
+      23
+    ]
+  ],
+  "datasets_trained": [
+    "HRruiH/Dataset-of-oral-mucosal-diseases (Normal, OLK, OLP, OSMF, Oral Cancer)",
+    "nsr51324/Oral_Diseases (Benign Mouth Ulcers, Gingivitis, Caries, Calculus)"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "synthetic_stress_test": false,
+  "overall": {
+    "n": 257,
+    "tp": 150,
+    "fp": 23,
+    "tn": 74,
+    "fn": 10,
+    "accuracy": 87.16,
+    "sensitivity": 93.75,
+    "specificity": 76.29,
+    "precision": 86.71,
+    "f1": 90.09,
+    "roc_auc": 0.9641
+  },
+  "per_dataset": {
+    "HRruiH_OPMD": {
+      "n": 203,
+      "tp": 150,
+      "fp": 16,
+      "tn": 27,
+      "fn": 10,
+      "accuracy": 87.19,
+      "sensitivity": 93.75,
+      "specificity": 62.79,
+      "precision": 90.36,
+      "f1": 92.02,
+      "roc_auc": 0.9411
+    },
+    "nsr51324_OralDiseases": {
+      "n": 54,
+      "tp": 0,
+      "fp": 7,
+      "tn": 47,
+      "fn": 0,
+      "accuracy": 87.04,
+      "sensitivity": 0.0,
+      "specificity": 87.04,
+      "precision": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.0
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "MukhaRaksha — Oral Pre-Cancer & Trismus Triage",
+  "short_name": "MukhaRaksha",
+  "description": "Privacy-first, offline-capable oral pre-cancer, OSMF trismus, and smokeless tobacco triage PWA for India.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F4EE",
+  "theme_color": "#0F4C5C",
+  "icons": []
+}

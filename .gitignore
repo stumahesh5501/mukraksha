@@ -1,0 +1,24 @@
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Node / Next.js artifacts
+node_modules/
+.next/
+out/
+
+# Raw downloaded ML dataset caches (keep trained weights & demo_test_images)
+mukharaksha/ml/real_data_cache/
+mukharaksha/ml/data_cache/
+*.zip
+
+# OS / temporary / printer spool files
+.DS_Store
+Thumbs.db
+desktop.ini
+info.prn
+*.log
+*.tmp

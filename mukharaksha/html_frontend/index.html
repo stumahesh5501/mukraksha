@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MukhaRaksha — Privacy-First Oral Pre-Cancer & Trismus Triage (HTML Edition)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261206" />
+  <!-- Local Bundled Client-Side Libraries (Zero CDN 404s, Works 100% Offline): jsPDF & QRCode -->
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script src="vendor/qrcode.min.js"></script>
+</head>
+<body>
+  <!-- Persistent Clinical Safety Disclaimer -->
+  <div class="disclaimer-strip" id="disclaimer-strip">
+    PRE-SCREENING & RISK TRIAGE ONLY — Not a clinical cancer diagnosis. Always confirm with a Dental / ENT doctor.
+  </div>
+
+  <!-- Sticky Header with Language, Voice, ASHA Camp Toggle & Doctor QR Shortcut -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">MR</div>
+        <div>
+          <h1 id="app-title">MukhaRaksha</h1>
+          <p id="app-tagline">Privacy-First Oral Pre-Cancer, Trismus & Tobacco Triage</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <span id="backend-pill" class="pill status-edge mono">Checking AI Backend...</span>
+        <span id="active-user-pill" class="pill status-ok mono hidden">👤 ASHA-KA-101</span>
+        <button type="button" id="voice-toggle" class="pill active">🔊 Voice Guide ON</button>
+        <button type="button" id="asha-toggle" class="pill active hidden">👥 ASHA / Camp Mode</button>
+        <a href="doctor-scan.html" id="header-doc-link" class="pill hidden">📱 Doctor QR Scan</a>
+        <button type="button" id="btn-logout" class="pill hidden" style="color:var(--high);border-color:rgba(153,27,27,0.3);">Logout</button>
+        <div style="display:flex;gap:4px;">
+          <button type="button" class="pill active lang-btn" data-lang="en">EN</button>
+          <button type="button" class="pill lang-btn" data-lang="kn">ಕನ್ನಡ</button>
+          <button type="button" class="pill lang-btn" data-lang="hi">हिन्दी</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Privacy Shield Verification Bar -->
+    <div class="privacy-bar">
+      <span id="privacy-text">🛡️ Privacy Shield Active: On-Device EXIF Strip & Zero Server Disk Storage</span>
+      <span class="mono">HackBites 4.0 • Health Theme (I-SHC)</span>
+    </div>
+
+    <!-- SEPARATE ROLE LOGIN GATE (ASHA Worker vs PHC / Camp Doctor) -->
+    <section id="login-view">
+      <div style="text-align:center;max-width:680px;margin:0 auto 18px;">
+        <span class="pill status-edge" style="margin-bottom:8px;">Role-Based Access Portal</span>
+        <h2 style="margin:6px 0 4px;font-size:24px;">Sign In to MukhaRaksha</h2>
+        <p style="margin:0;font-size:13.5px;color:var(--muted);">
+          Choose your role below. ASHA workers &amp; medical students screen villagers in field camps; PHC / Camp Doctors decode Referral QR cards for confirmatory testing.
+        </p>
+      </div>
+
+      <div class="grid-2" style="max-width:860px;margin:0 auto;">
+        <!-- Card 1: ASHA Worker / Camp Screener Login -->
+        <div class="card" style="border-top:4px solid var(--teal);">
+          <span class="pill status-edge" style="margin-bottom:10px;">Field Screening Portal</span>
+          <h3 style="margin:0 0 4px;font-size:19px;">ASHA Worker / Camp Screener</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin:0 0 14px;">
+            Run 4-step oral screening, capture photos, measure jaw opening, log village camp tally, and generate Zero-PII Referral PDFs.
+          </p>
+          <div style="margin-bottom:10px;">
+            <label class="field-label" for="asha-id-input">ASHA / Worker ID</label>
+            <input id="asha-id-input" type="text" class="text-input mono" value="ASHA-KA-101" placeholder="e.g. ASHA-KA-101" />
+          </div>
+          <div style="margin-bottom:12px;">
+            <label class="field-label" for="asha-pin-input">4-Digit Access PIN</label>
+            <input id="asha-pin-input" type="password" inputmode="numeric" maxlength="6" class="text-input mono" value="1234" placeholder="1234" />
+          </div>
+          <div id="asha-login-err" style="font-size:12px;color:var(--high);font-weight:600;margin-bottom:8px;" class="hidden"></div>
+          <button type="button" id="btn-login-asha" class="btn btn-primary" style="width:100%;padding:11px;">
+            Login as ASHA Worker →
+          </button>
+          <div style="font-size:11px;color:var(--muted);margin-top:8px;text-align:center;">
+            Demo ID: <code class="mono">ASHA-KA-101</code> &bull; PIN: <code class="mono">1234</code>
+          </div>
+        </div>
+
+        <!-- Card 2: PHC / Camp Doctor Login -->
+        <div class="card" style="border-top:4px solid #166534;">
+          <span class="pill status-ok" style="margin-bottom:10px;">Clinical Consultation Portal</span>
+          <h3 style="margin:0 0 4px;font-size:19px;">PHC / Camp Doctor Login</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin:0 0 14px;">
+            Upload or scan village Referral QR codes, review AI probabilities &amp; reasoning, copy structured eSanjeevani intake, and print sheets.
+          </p>
+          <div style="margin-bottom:10px;">
+            <label class="field-label" for="doc-id-input">Doctor / PHC Registration ID</label>
+            <input id="doc-id-input" type="text" class="text-input mono" value="DOC-PHC-01" placeholder="e.g. DOC-PHC-01" />
+          </div>
+          <div style="margin-bottom:12px;">
+            <label class="field-label" for="doc-pin-input">4-Digit Doctor PIN</label>
+            <input id="doc-pin-input" type="password" inputmode="numeric" maxlength="6" class="text-input mono" value="5678" placeholder="5678" />
+          </div>
+          <div id="doc-login-err" style="font-size:12px;color:var(--high);font-weight:600;margin-bottom:8px;" class="hidden"></div>
+          <button type="button" id="btn-login-doctor" class="btn btn-outline" style="width:100%;padding:11px;border-color:#166534;color:#166534;">
+            Login as PHC Doctor →
+          </button>
+          <div style="font-size:11px;color:var(--muted);margin-top:8px;text-align:center;">
+            Demo ID: <code class="mono">DOC-PHC-01</code> &bull; PIN: <code class="mono">5678</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASHA WORKER PORTAL (Shown after ASHA Login) -->
+    <div id="asha-portal" class="hidden">
+    <!-- ASHA / Rural Health-Camp Live Dashboard Tally -->
+    <section id="asha-dashboard" class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+        <div>
+          <h3 style="margin:0;font-size:16px;">ASHA / Health-Camp Live Dashboard Tally (Zero-PII Local State)</h3>
+          <p style="margin:2px 0 0;font-size:12px;color:var(--muted);">
+            Ephemeral tokens (CAMP-001, CAMP-002…) — export aggregated summary for the supervising PHC Medical Officer.
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" id="btn-camp-csv" class="btn btn-primary" disabled>Export CSV</button>
+          <button type="button" id="btn-camp-pdf" class="btn btn-outline" disabled>Export Camp PDF</button>
+          <button type="button" id="btn-camp-clear" class="btn btn-subtle" disabled>Clear Camp Data</button>
+        </div>
+      </div>
+      <div class="grid-5">
+        <div class="tally-box" style="background:var(--teal-soft);color:var(--teal);"><div class="tally-num mono" id="tally-total">0</div><div class="tally-lbl">Total Screened</div></div>
+        <div class="tally-box" style="background:var(--high-bg);color:var(--high);"><div class="tally-num mono" id="tally-high">0</div><div class="tally-lbl">High Risk</div></div>
+        <div class="tally-box" style="background:var(--mod-bg);color:var(--mod);"><div class="tally-num mono" id="tally-mod">0</div><div class="tally-lbl">Moderate / OPMD</div></div>
+        <div class="tally-box" style="background:var(--low-bg);color:var(--low);"><div class="tally-num mono" id="tally-low">0</div><div class="tally-lbl">Low / Healthy</div></div>
+        <div class="tally-box" style="background:#fff7ed;color:#9a3412;"><div class="tally-num mono" id="tally-trismus">0</div><div class="tally-lbl">Trismus Flagged</div></div>
+      </div>
+    </section>
+
+    <!-- PRE-STEP: Informed Consent Gate -->
+    <section id="consent-view" class="card" style="max-width:680px;margin:0 auto;">
+      <span class="pill status-edge" style="margin-bottom:12px;">Zero-PII Informed Consent</span>
+      <h2 id="consent-title">Informed Consent & Privacy Guarantee</h2>
+      <p style="font-size:14px;color:var(--muted);">
+        Built for ASHA workers & medical students running rural oral health camps (and optional self-checks).
+        EXIF metadata is stripped on-device, optional outer face blur protects identity, and zero photos or personal details (name/Aadhaar/phone) are stored on any server.
+      </p>
+      <div class="grid-3" style="margin:16px 0;">
+        <div style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:10px;padding:12px;">
+          <div class="mono" style="font-size:18px;font-weight:800;color:var(--teal);">260M+</div>
+          <div style="font-size:11px;color:var(--muted);">Indian tobacco users (MoHFW)</div>
+        </div>
+        <div style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:10px;padding:12px;">
+          <div class="mono" style="font-size:18px;font-weight:800;color:var(--high);">70%–80%</div>
+          <div style="font-size:11px;color:var(--muted);">Oral cancers caught late (Stage III/IV)</div>
+        </div>
+        <div style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:10px;padding:12px;">
+          <div class="mono" style="font-size:18px;font-weight:800;color:var(--low);">93.75%</div>
+          <div style="font-size:11px;color:var(--muted);">Held-out Screening Sensitivity</div>
+        </div>
+      </div>
+      <label style="display:flex;gap:10px;align-items:flex-start;background:var(--bg-subtle);border:1px solid var(--border);border-radius:12px;padding:14px;cursor:pointer;font-size:13px;">
+        <input type="checkbox" id="consent-checkbox" style="margin-top:3px;width:16px;height:16px;" />
+        <span>I understand MukhaRaksha is a pre-screening risk triage tool (not a clinical cancer diagnosis) and consent to privacy-protected on-device processing.</span>
+      </label>
+      <button type="button" id="btn-start-screening" class="btn btn-primary" style="width:100%;margin-top:16px;padding:13px;" disabled>
+        Begin Privacy-Protected Screening →
+      </button>
+    </section>
+
+    <!-- MAIN 5-STEP WORKFLOW (Shown after Consent) -->
+    <div id="workflow-view" class="hidden">
+      <!-- 4-Step Clickable Progress Bar -->
+      <nav class="stepper" id="stepper">
+        <button type="button" class="step-btn active" data-step="0">1. Capture & Survey</button>
+        <button type="button" class="step-btn" data-step="1">2. Trismus Check</button>
+        <button type="button" class="step-btn" data-step="2">3. AI Triage & Report</button>
+        <button type="button" class="step-btn" data-step="3">4. Referral PDF & QR Scan</button>
+      </nav>
+
+      <!-- ================= STEP 1: Survey, Mouth Map & Photo Capture ================= -->
+      <section id="step-0" class="step-panel">
+        <div class="grid-2">
+          <!-- Left: 5-Question Survey + Interactive Oral Location Picker -->
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <h2 style="margin:0;font-size:19px;">5-Question Habit & Symptom Check</h2>
+              <button type="button" id="btn-speak-step1" class="pill">🔊 Listen</button>
+            </div>
+
+            <div class="grid-2" style="gap:12px;margin-bottom:14px;">
+              <div>
+                <label class="field-label" for="input-age">1. Age (Years)</label>
+                <input id="input-age" type="text" inputmode="numeric" class="text-input mono" value="34" placeholder="e.g. 42" />
+              </div>
+              <div>
+                <label class="field-label" for="input-tobacco">2. Years of Gutkha / Khaini / Bidi</label>
+                <input id="input-tobacco" type="text" inputmode="numeric" class="text-input mono" value="4" placeholder="e.g. 8" />
+              </div>
+            </div>
+
+            <div class="yn-row">
+              <span>3. Non-healing mouth ulcer or patch &gt; 14 days?</span>
+              <div class="yn-btns">
+                <button type="button" class="pill yn-btn" data-field="ulcer14d" data-val="true">Yes</button>
+                <button type="button" class="pill active yn-btn" data-field="ulcer14d" data-val="false">No</button>
+              </div>
+            </div>
+            <div class="yn-row">
+              <span>4. Burning sensation in mouth with spicy food?</span>
+              <div class="yn-btns">
+                <button type="button" class="pill yn-btn" data-field="spicyBurn" data-val="true">Yes</button>
+                <button type="button" class="pill active yn-btn" data-field="spicyBurn" data-val="false">No</button>
+              </div>
+            </div>
+            <div class="yn-row">
+              <span>5. Difficulty opening mouth wide (jaw stiffness)?</span>
+              <div class="yn-btns">
+                <button type="button" class="pill yn-btn" data-field="mouthOpenDifficulty" data-val="true">Yes</button>
+                <button type="button" class="pill active yn-btn" data-field="mouthOpenDifficulty" data-val="false">No</button>
+              </div>
+            </div>
+
+            <!-- Interactive Oral Site Picker -->
+            <div style="margin-top:14px;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--bg-subtle);">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span class="field-label" style="margin:0;">Tap Where the Spot / Ulcer Is Located</span>
+                <span id="selected-site-badge" class="mono" style="font-size:11px;font-weight:700;color:var(--teal);">Right Buccal Mucosa (Inner Cheek)</span>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;" id="oral-site-buttons">
+                <button type="button" class="pill site-btn" data-site="Left Buccal Mucosa (Inner Cheek)">Left Cheek</button>
+                <button type="button" class="pill active site-btn" data-site="Right Buccal Mucosa (Inner Cheek)">Right Cheek</button>
+                <button type="button" class="pill site-btn" data-site="Lateral / Dorsal Tongue">Tongue</button>
+                <button type="button" class="pill site-btn" data-site="Hard / Soft Palate (Roof)">Palate</button>
+                <button type="button" class="pill site-btn" data-site="Floor of Mouth (Under Tongue)">Floor of Mouth</button>
+                <button type="button" class="pill site-btn" data-site="Upper / Lower Lip">Lip</button>
+                <button type="button" class="pill site-btn" data-site="None / No Visible Ulcer (Routine Check)" style="grid-column:1 / -1;justify-content:center;">✅ Doesn't Have One / No Visible Ulcer (Routine Check)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Guided Oral Photo Capture + Privacy Shield -->
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+                <h2 style="margin:0;font-size:19px;">Guided Oral Capture & Privacy Shield</h2>
+                <button type="button" id="btn-face-blur" class="pill">🛡️ Full Oral Crop (EXIF Stripped)</button>
+              </div>
+              <p style="font-size:13px;color:var(--muted);margin-top:0;">
+                Close-up oral photos stay 100% sharp (EXIF stripped) for maximum AI accuracy. Toggle <strong>Outer Face Blur</strong> if the photo shows the patient's eyes/face.
+              </p>
+
+              <div class="preview-box" id="step1-preview-box">
+                <span style="font-size:13px;color:var(--muted);text-align:center;padding:20px;">
+                  Upload an oral photo from <code>demo_test_images/</code> or take a photo with flash on.
+                </span>
+              </div>
+
+              <input type="file" id="oral-file-input" accept="image/*" class="hidden" />
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
+                <button type="button" id="btn-upload-photo" class="btn btn-primary">📷 Upload / Capture Photo</button>
+                <button type="button" id="btn-sample-demo" class="btn btn-outline">✨ Load Built-in Sample</button>
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+              <span id="step1-quality-msg" style="font-size:12px;color:var(--muted);">Upload a photo to continue</span>
+              <button type="button" id="btn-step1-next" class="btn btn-primary" disabled>Continue to Trismus →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= STEP 2: Live MediaPipe Trismus Screener ================= -->
+      <section id="step-1" class="step-panel hidden">
+        <div class="card">
+          <h2 style="margin-bottom:4px;">Live Contactless Trismus (OSMF Jaw-Opening) Pre-Screener</h2>
+          <p style="font-size:13px;color:var(--muted);margin-top:0;">
+            Gutkha & areca-nut chewing causes Oral Submucous Fibrosis (OSMF), restricting jaw opening. Measure live via browser MediaPipe FaceMesh or select the clinical 3-finger check below.
+          </p>
+
+          <div class="grid-2" style="margin-top:14px;">
+            <div>
+              <div style="position:relative;background:var(--ink);border-radius:12px;overflow:hidden;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;color:#fff;">
+                <video id="trismus-video" playsinline muted class="hidden" style="width:100%;height:100%;object-fit:cover;transform:scaleX(-1);"></video>
+                <canvas id="trismus-canvas" class="hidden" style="position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1);"></canvas>
+                <div id="trismus-placeholder" style="text-align:center;padding:20px;">
+                  <p style="font-weight:700;margin:0 0 6px;">Ready for Live MediaPipe Jaw-Opening Check</p>
+                  <p style="font-size:12px;color:#cbd5e1;margin:0 0 14px;">Runs 100% locally in browser WebGL — zero video uploaded.</p>
+                  <button type="button" id="btn-start-cam" class="btn btn-primary">Start Live MediaPipe Camera</button>
+                </div>
+                <span id="trismus-live-badge" class="mono hidden" style="position:absolute;top:10px;right:10px;background:rgba(0,0,0,0.75);padding:4px 10px;border-radius:999px;font-size:12px;">Live: 0.00</span>
+              </div>
+              <div id="trismus-cam-controls" class="hidden" style="display:flex;gap:8px;margin-top:10px;">
+                <button type="button" id="btn-capture-peak" class="btn btn-primary" style="flex:1;">Capture 3-Second Peak Opening</button>
+                <button type="button" id="btn-stop-cam" class="btn btn-subtle">Stop Camera</button>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:12px;padding:16px;">
+                <div class="field-label">Recorded Trismus Ratio</div>
+                <div id="trismus-result-box" style="font-size:14px;font-weight:700;color:var(--teal);margin-bottom:14px;">
+                  Not measured yet (or pick 3-finger check below)
+                </div>
+
+                <div class="field-label">Clinical 3-Finger Self-Check (No-Webcam Fallback)</div>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <button type="button" class="pill trismus-preset" data-ratio="0.48" style="justify-content:flex-start;">3+ Fingers Fit Easily (Normal ≥ 35 mm)</button>
+                  <button type="button" class="pill trismus-preset" data-ratio="0.36" style="justify-content:flex-start;">2 Fingers Only (Borderline ~25–34 mm)</button>
+                  <button type="button" class="pill trismus-preset" data-ratio="0.25" style="justify-content:flex-start;">≤ 1 Finger (Restricted &lt; 25 mm — OSMF Warning)</button>
+                </div>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;margin-top:16px;">
+                <button type="button" class="btn btn-subtle" onclick="goToStep(0)">← Back</button>
+                <button type="button" id="btn-run-triage" class="btn btn-primary">Run AI Clinical Triage →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= STEP 3: AI Report, Before/After Filter, Grad-CAM & Why Predicted ================= -->
+      <section id="step-2" class="step-panel hidden">
+        <div id="step3-loading" class="card hidden" style="text-align:center;padding:48px;">
+          <h3>Running 4-Step Clinical Filter & 7-Class PyTorch CNN...</h3>
+          <p style="font-size:13px;color:var(--muted);">Checking OOD Oral Gate → Saliva-Glare Removal → Grad-CAM Heatmap → Multimodal Risk Fusion</p>
+        </div>
+
+        <div id="step3-empty" class="card" style="text-align:center;padding:36px;">
+          <h3>Upload a Mouth Photo First</h3>
+          <p style="font-size:13px;color:var(--muted);">Go to Step 1 to upload an oral cavity photo, then run the clinical AI analysis.</p>
+          <button type="button" class="btn btn-primary" onclick="goToStep(0)">← Go to Step 1</button>
+        </div>
+
+        <!-- Hard Rejection Screen for Non-Mouth Images -->
+        <div id="step3-invalid" class="tier-banner tier-INVALID hidden">
+          <span class="pill" style="background:#b45309;color:#fff;border:none;">Not a Mouth Photo — Prediction Blocked</span>
+          <h2 style="margin-top:12px;">Please Upload a Clear Mouth / Oral Cavity Photo</h2>
+          <p id="invalid-reason-text" style="max-width:560px;margin:8px auto 16px;font-size:14px;"></p>
+          <button type="button" class="btn btn-primary" onclick="goToStep(0)">← Upload Mouth Photo (Step 1)</button>
+        </div>
+
+        <!-- Valid Oral Triage Report -->
+        <div id="step3-content" class="hidden">
+          <div id="risk-banner" class="tier-banner tier-LOW">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px;">
+              <div style="max-width:680px;">
+                <span id="risk-badge" class="pill" style="border:none;">LOW RISK</span>
+                <span id="model-mode-badge" class="pill mono" style="margin-left:6px;font-size:11px;"></span>
+                <p id="clinical-note-text" style="margin:12px 0 6px;font-size:14px;font-weight:600;"></p>
+                <p style="margin:0;font-size:11px;opacity:0.85;">Pre-Screening / Risk Triage ONLY — Not a clinical cancer diagnosis.</p>
+              </div>
+              <div style="background:rgba(255,255,255,0.92);border-radius:12px;padding:12px 18px;text-align:right;min-width:170px;">
+                <div id="score-box-label" style="font-size:11px;font-weight:700;color:var(--muted);">SCREENING VERDICT</div>
+                <div id="fused-score-num" class="mono" style="font-size:28px;font-weight:800;">HEALTHY</div>
+                <div id="conf-num" class="mono" style="font-size:11px;color:var(--muted);">Confidence: 0%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Before/After Glare Filter Slider + Grad-CAM Heatmap -->
+          <div class="grid-2">
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <h3 style="margin:0;font-size:16px;">Clinical Glare Filter: Before vs. After</h3>
+                <span id="glare-badge" class="pill status-edge mono" style="font-size:11px;">Glare: 0%</span>
+              </div>
+              <div class="ba-wrap">
+                <img id="img-after" alt="After clinical filter" />
+                <img id="img-before" alt="Before clinical filter" style="clip-path:inset(0 45% 0 0);" />
+              </div>
+              <input type="range" id="ba-slider" min="5" max="95" value="55" style="width:100%;margin-top:10px;accent-color:var(--teal);" />
+              <div class="grid-3 mono" style="margin-top:8px;text-align:center;font-size:11px;">
+                <div style="background:var(--bg-subtle);padding:6px;border-radius:8px;">Sharpness: <strong id="meta-sharp">0</strong></div>
+                <div style="background:var(--bg-subtle);padding:6px;border-radius:8px;">Mucosa OOD: <strong id="meta-ood">PASS</strong></div>
+                <div style="background:var(--bg-subtle);padding:6px;border-radius:8px;">Brightness: <strong id="meta-bright">0</strong></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 id="gradcam-card-title" style="margin:0 0 10px;font-size:16px;">Explainable Grad-CAM Lesion Heatmap</h3>
+              <div class="ba-wrap">
+                <img id="img-gradcam" alt="Grad-CAM heatmap overlay" />
+              </div>
+              <div id="healthy-visual-summary" class="hidden" style="margin-top:14px;padding:12px;border-radius:10px;background:var(--low-bg);border:1px solid rgba(22,101,52,0.3);color:var(--low);font-size:12.5px;font-weight:600;">
+                ✅ Clean Oral Mucosa — 0% Suspicious Disease Detected. No abnormal lesion heatmap triggered and no checkup required.
+              </div>
+              <div id="fusion-bars-box" style="margin-top:14px;font-size:12px;">
+                <div style="display:flex;justify-content:space-between;"><span>Visual Lesion CNN (62%)</span><strong id="bar-cnn-txt" class="mono">0%</strong></div>
+                <div class="bar-track"><div id="bar-cnn" class="bar-fill" style="width:0%"></div></div>
+                <div style="display:flex;justify-content:space-between;margin-top:8px;"><span>Habit & Symptom Risk (23%)</span><strong id="bar-survey-txt" class="mono">0%</strong></div>
+                <div class="bar-track"><div id="bar-survey" class="bar-fill" style="width:0%"></div></div>
+                <div style="display:flex;justify-content:space-between;margin-top:8px;"><span>Trismus / OSMF Signal (15%)</span><strong id="bar-trismus-txt" class="mono">0%</strong></div>
+                <div class="bar-track"><div id="bar-trismus" class="bar-fill" style="width:0%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Healthy Reassurance Card (Shown when LOW Risk) -->
+          <div id="healthy-card" class="card hidden" style="background:var(--low-bg);border-color:rgba(22,101,52,0.3);">
+            <h3 style="margin:0 0 4px;color:var(--low);">✅ Patient Appears Healthy — No Urgent Doctor Checkup Needed Today</h3>
+            <p style="margin:0;font-size:13px;">No high-risk oral precancer, OSMF, or cancer patterns were flagged. Maintain good oral hygiene, stay tobacco-free, and only re-check if a new mouth sore lasts &gt;14 days.</p>
+          </div>
+
+          <!-- Differential Disease Probabilities + "Why Predicted" (Shown when MODERATE / HIGH / UNCERTAIN) -->
+          <div id="differential-card" class="card hidden">
+            <h3 style="margin:0 0 4px;font-size:17px;">Predicted Disease Probabilities & Suggested Camp Doctor Tests</h3>
+            <p style="margin:0 0 12px;font-size:12px;color:var(--muted);">Helps supervising PHC / camp doctors prioritize which confirmatory clinical test to run.</p>
+            <div id="disease-probs-grid" class="grid-2" style="gap:12px;"></div>
+
+            <div style="margin-top:16px;padding:14px;border-radius:12px;background:var(--teal-soft);border:1px solid rgba(15,76,92,0.2);">
+              <div class="field-label" style="color:var(--teal);margin-bottom:6px;">Why MukhaRaksha Predicted This (Explainable Report)</div>
+              <ul id="reasoning-list" style="margin:0;padding-left:18px;font-size:12.5px;"></ul>
+            </div>
+          </div>
+
+          <!-- GPS Nearby Hospital & PHC Suggester right on the Report -->
+          <div id="report-gps-card" class="card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+              <div>
+                <h3 style="margin:0;font-size:16px;">📍 Nearby Hospitals, Dental Colleges &amp; PHCs (Live GPS)</h3>
+                <p id="report-gps-status" style="margin:2px 0 0;font-size:12px;color:var(--muted);">
+                  Tap <strong>Locate My GPS</strong> to detect your live coordinates and suggest the closest hospitals / PHCs around you.
+                </p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                <button type="button" id="btn-report-gps" class="btn btn-primary" style="padding:8px 14px;font-size:12.5px;">📍 Locate My GPS</button>
+              </div>
+            </div>
+            <div id="report-clinics-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px;"></div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;">
+            <button type="button" class="btn btn-subtle" onclick="goToStep(1)">← Back to Trismus</button>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" id="btn-log-camp" class="btn btn-outline">Save to ASHA Camp Queue</button>
+              <button type="button" class="btn btn-primary" onclick="goToStep(3)">PHC Referral & QR Report →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= STEP 4: PHC Map, Anonymized Referral PDF & Scannable QR Code ================= -->
+      <section id="step-3" class="step-panel hidden">
+        <div id="step4-healthy-notice" class="card hidden" style="background:var(--low-bg);border-color:rgba(22,101,52,0.35);color:var(--low);">
+          <h3 style="margin:0 0 4px;">✅ Patient is Healthy — No Hospital or Doctor Checkup Needed</h3>
+          <p style="margin:0;font-size:13px;">Because no suspicious oral lesion or risk flag was detected (0% disease risk), hospital referral is NOT required. You may click <strong>↻ Screen Next Villager</strong> below or optionally save a Healthy Screening Clearance Slip.</p>
+        </div>
+        <div class="card">
+          <div class="grid-2" style="align-items:center;">
+            <div>
+              <span id="ref-token-badge" class="pill status-edge mono">Token: CAMP-001</span>
+              <h2 style="margin:10px 0 6px;">Smart Referral Card & Doctor Hand-Off QR Code</h2>
+              <p style="font-size:13px;color:var(--muted);margin-top:0;">
+                Download a 1-page Anonymized Referral PDF with your standardized lesion crop, Grad-CAM heatmap, predicted disease probabilities, reasoning, and scannable eSanjeevani QR code.
+              </p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+                <button type="button" id="btn-download-pdf" class="btn btn-primary">📄 Download Referral PDF (with QR)</button>
+                <button type="button" id="btn-download-ics" class="btn btn-outline">📅 Follow-Up Reminder (.ics)</button>
+              </div>
+            </div>
+
+            <div style="text-align:center;background:var(--bg-subtle);border:1px solid rgba(15,76,92,0.25);border-radius:12px;padding:16px;">
+              <div class="field-label" style="color:var(--teal);">Doctor / eSanjeevani QR Hand-Off</div>
+              <canvas id="referral-qr-canvas" width="260" height="260" style="width:180px;height:180px;border:1px solid var(--border);border-radius:8px;background:#fff;"></canvas>
+              <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px;">
+                <button type="button" id="btn-save-qr-png" class="btn btn-outline" style="padding:7px 12px;font-size:12px;">Save QR (.png)</button>
+                <a id="link-doctor-scan" href="doctor-scan.html" class="btn btn-primary" style="padding:7px 12px;font-size:12px;">Doctor QR Upload / Scan →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="padding:0;overflow:hidden;">
+            <div style="padding:12px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <span id="osm-map-title" style="font-weight:700;font-size:14px;">Free OpenStreetMap PHC &amp; Dental Locator (GPS)</span>
+              <button type="button" id="btn-step4-gps" class="btn btn-primary" style="padding:5px 10px;font-size:11.5px;">📍 Use My GPS</button>
+            </div>
+            <iframe
+              id="osm-map-iframe"
+              title="OpenStreetMap Nearest Clinics"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=77.4724,12.8875,77.5624,12.9575&layer=mapnik&marker=12.9225,77.5174"
+              style="width:100%;height:300px;border:0;"
+              loading="lazy">
+            </iframe>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+              <h3 style="margin:0;font-size:16px;">Nearest Free Government PHCs &amp; Hospitals</h3>
+              <span id="step4-gps-coords" class="mono" style="font-size:11px;color:var(--muted);">Default: Bengaluru</span>
+            </div>
+            <div id="clinics-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;">
+          <button type="button" class="btn btn-subtle" onclick="goToStep(2)">← Back to AI Report</button>
+          <button type="button" id="btn-restart" class="btn btn-primary">↻ Screen Next Villager</button>
+        </div>
+      </section>
+
+      <!-- ASHA Camp Screening Log Table -->
+      <section id="camp-table-card" class="card hidden">
+        <h3 style="margin:0 0 10px;font-size:15px;">Anonymized Camp Screening Log</h3>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Camp Token</th><th>Time</th><th>Age / Tob</th><th>Oral Site</th><th>Trismus</th><th>Risk Tier</th></tr>
+            </thead>
+            <tbody id="camp-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    </div><!-- /#asha-portal -->
+  </main>
+
+  <script src="app.js?v=20261206"></script>
+</body>
+</html>

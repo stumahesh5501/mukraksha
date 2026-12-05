@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" style="font-family:Segoe UI,sans-serif;background:#FFFFFF;border-radius:12px;">
+<text x="58" y="26" font-size="15" font-weight="700" fill="#142126">Performance Across 5 Dataset Profiles (Synthetic Stress-Test)</text>
+<rect x="420" y="14" width="11" height="11" rx="2" fill="#0F4C5C"/>
+<text x="436" y="24" font-size="11" fill="#52626A">Accuracy</text>
+<rect x="532" y="14" width="11" height="11" rx="2" fill="#166534"/>
+<text x="548" y="24" font-size="11" fill="#52626A">Sensitivity (Recall)</text>
+<rect x="644" y="14" width="11" height="11" rx="2" fill="#B45309"/>
+<text x="660" y="24" font-size="11" fill="#52626A">Specificity</text>
+<line x1="58" y1="282.0" x2="736" y2="282.0" stroke="#E5E0D5" stroke-width="1"/>
+<text x="50" y="286.0" font-size="10.5" text-anchor="end" fill="#52626A">0%</text>
+<line x1="58" y1="225.0" x2="736" y2="225.0" stroke="#E5E0D5" stroke-width="1"/>
+<text x="50" y="229.0" font-size="10.5" text-anchor="end" fill="#52626A">25%</text>
+<line x1="58" y1="168.0" x2="736" y2="168.0" stroke="#E5E0D5" stroke-width="1"/>
+<text x="50" y="172.0" font-size="10.5" text-anchor="end" fill="#52626A">50%</text>
+<line x1="58" y1="111.0" x2="736" y2="111.0" stroke="#E5E0D5" stroke-width="1"/>
+<text x="50" y="115.0" font-size="10.5" text-anchor="end" fill="#52626A">75%</text>
+<line x1="58" y1="54.0" x2="736" y2="54.0" stroke="#E5E0D5" stroke-width="1"/>
+<text x="50" y="58.0" font-size="10.5" text-anchor="end" fill="#52626A">100%</text>
+<rect x="77.0" y="74.7" width="26.0" height="207.3" rx="4" fill="#0F4C5C"/>
+<text x="90.0" y="70.7" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0F4C5C">91%</text>
+<rect x="108.0" y="70.3" width="26.0" height="211.7" rx="4" fill="#166534"/>
+<text x="121.0" y="66.3" font-size="9.5" font-weight="700" text-anchor="middle" fill="#166534">93%</text>
+<rect x="139.0" y="78.1" width="26.0" height="203.9" rx="4" fill="#B45309"/>
+<text x="152.0" y="74.1" font-size="9.5" font-weight="700" text-anchor="middle" fill="#B45309">89%</text>
+<text x="121.0" y="314" font-size="10.5" font-weight="600" text-anchor="middle" fill="#142126">SMART-OM</text>
+<text x="121.0" y="328" font-size="9.5" text-anchor="middle" fill="#52626A">Smartphone</text>
+<rect x="212.6" y="64.4" width="26.0" height="217.6" rx="4" fill="#0F4C5C"/>
+<text x="225.6" y="60.4" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0F4C5C">95%</text>
+<rect x="243.6" y="62.5" width="26.0" height="219.5" rx="4" fill="#166534"/>
+<text x="256.6" y="58.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#166534">96%</text>
+<rect x="274.6" y="66.0" width="26.0" height="216.0" rx="4" fill="#B45309"/>
+<text x="287.6" y="62.0" font-size="9.5" font-weight="700" text-anchor="middle" fill="#B45309">95%</text>
+<text x="256.6" y="314" font-size="10.5" font-weight="600" text-anchor="middle" fill="#142126">CODE</text>
+<text x="256.6" y="328" font-size="9.5" text-anchor="middle" fill="#52626A">Clinical</text>
+<rect x="348.2" y="71.1" width="26.0" height="210.9" rx="4" fill="#0F4C5C"/>
+<text x="361.2" y="67.1" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0F4C5C">92%</text>
+<rect x="379.2" y="58.9" width="26.0" height="223.1" rx="4" fill="#166534"/>
+<text x="392.2" y="54.9" font-size="9.5" font-weight="700" text-anchor="middle" fill="#166534">98%</text>
+<rect x="410.2" y="83.1" width="26.0" height="198.9" rx="4" fill="#B45309"/>
+<text x="423.2" y="79.1" font-size="9.5" font-weight="700" text-anchor="middle" fill="#B45309">87%</text>
+<text x="392.2" y="314" font-size="10.5" font-weight="600" text-anchor="middle" fill="#142126">HF-OPMD</text>
+<text x="392.2" y="328" font-size="9.5" text-anchor="middle" fill="#52626A">OSMF</text>
+<rect x="483.8" y="68.0" width="26.0" height="214.0" rx="4" fill="#0F4C5C"/>
+<text x="496.8" y="64.0" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0F4C5C">94%</text>
+<rect x="514.8" y="57.9" width="26.0" height="224.1" rx="4" fill="#166534"/>
+<text x="527.8" y="53.9" font-size="9.5" font-weight="700" text-anchor="middle" fill="#166534">98%</text>
+<rect x="545.8" y="76.5" width="26.0" height="205.5" rx="4" fill="#B45309"/>
+<text x="558.8" y="72.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#B45309">90%</text>
+<text x="527.8" y="314" font-size="10.5" font-weight="600" text-anchor="middle" fill="#142126">Kaggle</text>
+<text x="527.8" y="328" font-size="9.5" text-anchor="middle" fill="#52626A">Clinical</text>
+<rect x="619.4" y="89.0" width="26.0" height="193.0" rx="4" fill="#0F4C5C"/>
+<text x="632.4" y="85.0" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0F4C5C">85%</text>
+<rect x="650.4" y="70.4" width="26.0" height="211.6" rx="4" fill="#166534"/>
+<text x="663.4" y="66.4" font-size="9.5" font-weight="700" text-anchor="middle" fill="#166534">93%</text>
+<rect x="681.4" y="102.2" width="26.0" height="179.8" rx="4" fill="#B45309"/>
+<text x="694.4" y="98.2" font-size="9.5" font-weight="700" text-anchor="middle" fill="#B45309">79%</text>
+<text x="663.4" y="314" font-size="10.5" font-weight="600" text-anchor="middle" fill="#142126">Oral-Diseases</text>
+<text x="663.4" y="328" font-size="9.5" text-anchor="middle" fill="#52626A">Confounders</text>
+</svg>

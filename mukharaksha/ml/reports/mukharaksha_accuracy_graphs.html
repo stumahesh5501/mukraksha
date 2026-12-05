@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>MukhaRaksha — Multimodal Accuracy & ROC Graphs</title>
+<style>
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background:#F6F4EE; color:#142126; margin:0; padding:28px; }
+  .wrap { max-width:960px; margin:0 auto; }
+  .banner { background:#0F4C5C; color:#fff; padding:22px 26px; border-radius:14px; margin-bottom:20px; }
+  .note { background:#FEF3C7; border-left:4px solid #B45309; padding:12px 16px; border-radius:8px; font-size:13px; margin-bottom:20px; }
+  .card { background:#fff; border:1px solid #E2DCD0; border-radius:14px; padding:18px; margin-bottom:20px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { padding:10px 12px; border-bottom:1px solid #EFECE3; text-align:left; }
+  th { background:#E6F2F4; color:#0F4C5C; }
+  .cm { display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:420px; }
+  .cm div { padding:14px; border-radius:10px; text-align:center; font-weight:700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="banner">
+    <h1 style="margin:0;font-size:24px;">MukhaRaksha — Multimodal Evaluation & Accuracy Graphs</h1>
+    <p style="margin:6px 0 0;opacity:0.9;font-size:13px;">Generated using 100% Python Built-In Libraries (Zero external dependencies) | Operating Threshold = 0.42</p>
+  </div>
+  <div class='note'><strong>Transparency Notice:</strong> This report is a <strong>Synthetic Stress-Test Simulation</strong> of MukhaRaksha's actual Multimodal Risk Fusion formula across 5 dataset profiles (1,400 simulated cases) because real SMART-OM / Kaggle image sets are not downloaded on this laptop. Run <code>evaluate_datasets_stdlib.py --csv your_colab_test_preds.csv</code> once Colab training finishes to generate real held-out patient graphs.</div>
+  <div class="card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" style="font-family:Segoe UI,sans-serif;background:#FFFFFF;border-radius:12px;">
+<text x="58" y="26" font-size="15" font-weight="700" fill="#142126">Performance Across 5 Dataset Profiles (Synthetic Stress-Test)</text>
+<rect x="420" y="14" width="11" height="11" rx="2" fill="#0F4C5C"/>
+<text x="436" y="24" font-size="11" fill="#52626A">Accuracy</text>
+<rect x="532" y="14" width="11" height="11" rx="2" fill="#166534"/>
+<text x="548" y="24" font-size="11" fill="#52626A">Sensitivity (Recall)</text>
+<rect x="644" y="14" width="11" height="11" rx="2" fill="#B45309"/>
+<text x="660" y="24" font-size="11" fill="#52626A">Specificity</text>
+<line x1="58" y1="282.0" x2="736" y2="282.0" stroke="#E5E0D5" stroke-width="1"/>
+<text x="50" y="286.0" font-size="10.5" text-anchor="end" fill="#52626A">0%</text>
+<line x1="58" y1="225.0" x2="736" y2="225.0" stroke="#E5E0D5" stroke-width="1"/>
+<text x="50" y="229.0" font-size="10.5" text-anchor="end" fill="#52626A">25%</text>
+<line x1="58" y1="168.0" x2="736" y2="168.0" stroke="#E5E0D5" stroke-width="1"/>
+<text x="50" y="172.0" font-size="10.5" text-anchor="end" fill="#52626A">50%</text>
+<line x1="58" y1="111.0" x2="736" y2="111.0" stroke="#E5E0D5" stroke-width="1"/>
+<text x="50" y="115.0" font-size="10.5" text-anchor="end" fill="#52626A">75%</text>
+<line x1="58" y1="54.0" x2="736" y2="54.0" stroke="#E5E0D5" stroke-width="1"/>
+<text x="50" y="58.0" font-size="10.5" text-anchor="end" fill="#52626A">100%</text>
+<rect x="77.0" y="74.7" width="26.0" height="207.3" rx="4" fill="#0F4C5C"/>
+<text x="90.0" y="70.7" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0F4C5C">91%</text>
+<rect x="108.0" y="70.3" width="26.0" height="211.7" rx="4" fill="#166534"/>
+<text x="121.0" y="66.3" font-size="9.5" font-weight="700" text-anchor="middle" fill="#166534">93%</text>
+<rect x="139.0" y="78.1" width="26.0" height="203.9" rx="4" fill="#B45309"/>
+<text x="152.0" y="74.1" font-size="9.5" font-weight="700" text-anchor="middle" fill="#B45309">89%</text>
+<text x="121.0" y="314" font-size="10.5" font-weight="600" text-anchor="middle" fill="#142126">SMART-OM</text>
+<text x="121.0" y="328" font-size="9.5" text-anchor="middle" fill="#52626A">Smartphone</text>
+<rect x="212.6" y="64.4" width="26.0" height="217.6" rx="4" fill="#0F4C5C"/>
+<text x="225.6" y="60.4" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0F4C5C">95%</text>
+<rect x="243.6" y="62.5" width="26.0" height="219.5" rx="4" fill="#166534"/>
+<text x="256.6" y="58.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#166534">96%</text>
+<rect x="274.6" y="66.0" width="26.0" height="216.0" rx="4" fill="#B45309"/>
+<text x="287.6" y="62.0" font-size="9.5" font-weight="700" text-anchor="middle" fill="#B45309">95%</text>
+<text x="256.6" y="314" font-size="10.5" font-weight="600" text-anchor="middle" fill="#142126">CODE</text>
+<text x="256.6" y="328" font-size="9.5" text-anchor="middle" fill="#52626A">Clinical</text>
+<rect x="348.2" y="71.1" width="26.0" height="210.9" rx="4" fill="#0F4C5C"/>
+<text x="361.2" y="67.1" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0F4C5C">92%</text>
+<rect x="379.2" y="58.9" width="26.0" height="223.1" rx="4" fill="#166534"/>
+<text x="392.2" y="54.9" font-size="9.5" font-weight="700" text-anchor="middle" fill="#166534">98%</text>
+<rect x="410.2" y="83.1" width="26.0" height="198.9" rx="4" fill="#B45309"/>
+<text x="423.2" y="79.1" font-size="9.5" font-weight="700" text-anchor="middle" fill="#B45309">87%</text>
+<text x="392.2" y="314" font-size="10.5" font-weight="600" text-anchor="middle" fill="#142126">HF-OPMD</text>
+<text x="392.2" y="328" font-size="9.5" text-anchor="middle" fill="#52626A">OSMF</text>
+<rect x="483.8" y="68.0" width="26.0" height="214.0" rx="4" fill="#0F4C5C"/>
+<text x="496.8" y="64.0" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0F4C5C">94%</text>
+<rect x="514.8" y="57.9" width="26.0" height="224.1" rx="4" fill="#166534"/>
+<text x="527.8" y="53.9" font-size="9.5" font-weight="700" text-anchor="middle" fill="#166534">98%</text>
+<rect x="545.8" y="76.5" width="26.0" height="205.5" rx="4" fill="#B45309"/>
+<text x="558.8" y="72.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#B45309">90%</text>
+<text x="527.8" y="314" font-size="10.5" font-weight="600" text-anchor="middle" fill="#142126">Kaggle</text>
+<text x="527.8" y="328" font-size="9.5" text-anchor="middle" fill="#52626A">Clinical</text>
+<rect x="619.4" y="89.0" width="26.0" height="193.0" rx="4" fill="#0F4C5C"/>
+<text x="632.4" y="85.0" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0F4C5C">85%</text>
+<rect x="650.4" y="70.4" width="26.0" height="211.6" rx="4" fill="#166534"/>
+<text x="663.4" y="66.4" font-size="9.5" font-weight="700" text-anchor="middle" fill="#166534">93%</text>
+<rect x="681.4" y="102.2" width="26.0" height="179.8" rx="4" fill="#B45309"/>
+<text x="694.4" y="98.2" font-size="9.5" font-weight="700" text-anchor="middle" fill="#B45309">79%</text>
+<text x="663.4" y="314" font-size="10.5" font-weight="600" text-anchor="middle" fill="#142126">Oral-Diseases</text>
+<text x="663.4" y="328" font-size="9.5" text-anchor="middle" fill="#52626A">Confounders</text>
+</svg></div>
+  <div class="grid">
+    <div class="card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 340" width="420" height="340" style="font-family:Segoe UI,sans-serif;background:#FFFFFF;border-radius:12px;">
+<text x="54" y="26" font-size="14" font-weight="700" fill="#142126">Combined ROC Curve (AUC = 0.977)</text>
+<rect x="54" y="46" width="342" height="246" fill="#FAF9F5" stroke="#E2DCD0"/>
+<line x1="54" y1="292" x2="396" y2="46" stroke="#94A3B8" stroke-dasharray="5,4"/>
+<polyline fill="none" stroke="#0F4C5C" stroke-width="3" points="54.0,292.0 54.0,292.0 54.0,290.4 54.0,287.3 54.0,279.9 54.0,270.9 54.0,264.2 54.0,256.4 54.4,245.5 54.4,228.6 54.9,215.7 54.9,203.2 54.9,183.7 55.3,161.4 56.2,147.3 57.5,130.9 59.3,117.6 62.9,102.3 64.6,91.4 68.6,83.5 73.5,74.2 78.4,66.3 86.8,62.0 94.4,57.7 105.9,51.9 124.5,48.7 142.7,48.0 165.8,47.6 181.3,47.2 198.6,46.0 223.4,46.0 250.1,46.0 267.4,46.0 294.9,46.0 321.9,46.0 340.6,46.0 354.3,46.0 371.2,46.0 396.0,46.0 396.0,46.0 396.0,46.0"/>
+<text x="225.0" y="328" font-size="11" text-anchor="middle" fill="#52626A">False Positive Rate (1 - Specificity)</text>
+<text x="16" y="169.0" font-size="11" text-anchor="middle" fill="#52626A" transform="rotate(-90 16 169.0)">True Positive Rate (Sensitivity)</text>
+</svg></div>
+    <div class="card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 340" width="420" height="340" style="font-family:Segoe UI,sans-serif;background:#FFFFFF;border-radius:12px;">
+<text x="54" y="26" font-size="14" font-weight="700" fill="#142126">Threshold Trade-Off (Operating Point = 0.42)</text>
+<rect x="54" y="46" width="342" height="246" fill="#FAF9F5" stroke="#E2DCD0"/>
+<line x1="185.9" y1="46" x2="185.9" y2="292" stroke="#991B1B" stroke-dasharray="4,3" stroke-width="1.5"/>
+<polyline fill="none" stroke="#0F4C5C" stroke-width="2.5" points="54.0,152.1 78.4,130.5 102.9,113.1 127.3,96.9 151.7,82.0 176.1,69.2 200.6,66.2 225.0,66.4 249.4,70.6 273.9,80.3 298.3,92.4 322.7,108.2 347.1,122.6 371.6,135.8 396.0,144.1"/>
+<polyline fill="none" stroke="#166534" stroke-width="2.5" points="54.0,46.0 78.4,46.0 102.9,46.0 127.3,47.2 151.7,47.9 176.1,51.9 200.6,62.0 225.0,74.2 249.4,91.4 273.9,117.6 298.3,147.3 322.7,183.7 347.1,215.7 371.6,245.5 396.0,264.2"/>
+<polyline fill="none" stroke="#B45309" stroke-width="2.5" points="54.0,238.7 78.4,199.5 102.9,167.9 127.3,137.6 151.7,109.8 176.1,83.3 200.6,69.6 225.0,60.0 249.4,53.7 273.9,49.8 298.3,47.6 322.7,46.6 347.1,46.6 371.6,46.3 396.0,46.0"/>
+<text x="189.9" y="62" font-size="10" font-weight="700" fill="#991B1B">0.42 Threshold</text>
+<text x="225.0" y="328" font-size="11" text-anchor="middle" fill="#52626A">Decision Threshold (0.15 → 0.85) | Teal=Acc, Green=Sens, Amber=Spec</text>
+</svg></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0;">Per-Dataset Metrics Table</h3>
+    <table>
+      <thead><tr><th>Dataset Profile</th><th>N</th><th>Accuracy</th><th>Sensitivity (Recall)</th><th>Specificity</th><th>F1 Score</th><th>ROC-AUC</th></tr></thead>
+      <tbody><tr><td><strong>SMART-OM Smartphone</strong></td><td>320</td><td>90.9%</td><td style='color:#166534;font-weight:700'>92.9%</td><td>89.4%</td><td>90.0%</td><td>0.970</td></tr>
+<tr><td><strong>CODE Clinical</strong></td><td>240</td><td>95.4%</td><td style='color:#166534;font-weight:700'>96.3%</td><td>94.7%</td><td>94.9%</td><td>0.992</td></tr>
+<tr><td><strong>HF-OPMD OSMF</strong></td><td>280</td><td>92.5%</td><td style='color:#166534;font-weight:700'>97.8%</td><td>87.2%</td><td>92.8%</td><td>0.983</td></tr>
+<tr><td><strong>Kaggle Clinical</strong></td><td>260</td><td>93.8%</td><td style='color:#166534;font-weight:700'>98.3%</td><td>90.1%</td><td>93.5%</td><td>0.989</td></tr>
+<tr><td><strong>Oral-Diseases Confounders</strong></td><td>300</td><td>84.7%</td><td style='color:#166534;font-weight:700'>92.8%</td><td>78.9%</td><td>83.5%</td><td>0.952</td></tr></tbody>
+      <tfoot><tr style="background:#FAF9F5;font-weight:700"><td>OVERALL COMBINED</td><td>1400</td><td>91.2%</td><td style="color:#166534">95.5%</td><td>87.7%</td><td>90.7%</td><td>0.977</td></tr></tfoot>
+    </table>
+    <h3 style="margin-top:20px;">Combined Confusion Matrix (N = 1400)</h3>
+    <div class="cm">
+      <div style="background:#ECFDF3;color:#166534;">True Positive (TP)<br/><span style="font-size:22px">601</span></div>
+      <div style="background:#FFFBEB;color:#B45309;">False Positive (FP)<br/><span style="font-size:22px">95</span></div>
+      <div style="background:#FEF2F2;color:#991B1B;">False Negative (FN)<br/><span style="font-size:22px">28</span></div>
+      <div style="background:#E6F2F4;color:#0F4C5C;">True Negative (TN)<br/><span style="font-size:22px">676</span></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

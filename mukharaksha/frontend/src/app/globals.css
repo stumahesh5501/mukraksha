@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+:root {
+  --surface-canvas: #f6f4ee;
+  --surface-card: #ffffff;
+  --surface-subtle: #efece3;
+  --border-hairline: #e2dcd0;
+  --ink-primary: #142126;
+  --ink-muted: #52626a;
+  --accent-teal: #0f4c5c;
+  --accent-teal-hover: #0b3a47;
+  --accent-teal-soft: #e6f2f4;
+  --risk-low: #166534;
+  --risk-low-bg: #ecfdf3;
+  --risk-mod: #b45309;
+  --risk-mod-bg: #fffbeb;
+  --risk-high: #991b1b;
+  --risk-high-bg: #fef2f2;
+}
+
+html,
+body {
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+}
+
+.font-mono-data {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.clinical-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(20, 33, 38, 0.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

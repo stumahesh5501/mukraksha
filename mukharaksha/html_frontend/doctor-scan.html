@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MukhaRaksha — PHC / eSanjeevani Doctor QR Intake Decoder</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Local Bundled Client-Side QR Code Image Decoder (Works 100% Offline) -->
+  <script src="vendor/jsQR.min.js"></script>
+</head>
+<body>
+  <div class="disclaimer-strip">
+    ZERO-PII NP-NCD / eSanjeevani DOCTOR HAND-OFF VIEW — Decodes Structured Referral QR Locally
+  </div>
+
+  <main class="container" style="max-width:860px;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;">
+      <a href="index.html" class="btn btn-subtle">← Back to Login / Screener</a>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+        <span id="doc-session-pill" class="pill status-ok mono">🩺 Doctor Portal</span>
+        <span class="pill status-edge">🛡️ 100% Local Browser Decoding</span>
+        <button type="button" id="btn-doc-logout" class="pill" style="color:var(--high);border-color:rgba(153,27,27,0.3);">Logout</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-bottom:4px;">PHC / eSanjeevani Doctor QR Intake Decoder</h2>
+      <p style="font-size:13px;color:var(--muted);margin-top:0;">
+        Upload any MukhaRaksha Referral QR image (.png / .jpg / PDF screenshot) or paste scanned JSON to view structured clinical intake fields immediately.
+      </p>
+
+      <!-- Upload QR Image Box -->
+      <div style="border:2px dashed rgba(15,76,92,0.35);background:var(--teal-soft);border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;">
+        <div>
+          <strong style="font-size:14px;">Upload Generated Referral QR Image (.png / .jpg / Screenshot)</strong>
+          <div style="font-size:12px;color:var(--muted);">Decodes offline in browser using jsQR — zero server upload.</div>
+        </div>
+        <input type="file" id="qr-file-input" accept="image/*" class="hidden" />
+        <button type="button" id="btn-upload-qr" class="btn btn-primary">📤 Upload QR Code Image</button>
+      </div>
+      <div id="qr-status" style="font-size:12px;font-weight:700;margin-bottom:10px;"></div>
+
+      <label class="field-label" for="qr-json-input">Or Paste Scanned QR JSON Payload</label>
+      <textarea id="qr-json-input" rows="4" class="text-input mono" style="font-size:12px;" placeholder='{"version":"1.0","case_id":"CAMP-001","risk_tier":"HIGH",...}'></textarea>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+        <button type="button" id="btn-decode-json" class="btn btn-primary">Decode Structured Intake</button>
+        <button type="button" id="btn-copy-esanjeevani" class="btn btn-outline hidden">📋 Copy for eSanjeevani / NP-NCD</button>
+        <button type="button" id="btn-print-intake" class="btn btn-subtle hidden" onclick="window.print()">🖨️ Print Intake Sheet</button>
+      </div>
+    </div>
+
+    <!-- Decoded Clinical Intake Report -->
+    <div id="decoded-card" class="card hidden">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:14px;">
+        <div>
+          <div id="dec-meta" class="mono" style="font-size:12px;font-weight:700;color:var(--teal);"></div>
+          <h3 style="margin:4px 0 0;">Structured Pre-Screening Intake Summary</h3>
+        </div>
+        <span id="dec-tier-badge" class="pill" style="border:none;"></span>
+      </div>
+
+      <div id="dec-fields-grid" class="grid-3"></div>
+
+      <div id="dec-probs-box" class="hidden" style="margin-top:14px;padding:14px;border-radius:12px;background:var(--teal-soft);border:1px solid rgba(15,76,92,0.25);">
+        <div class="field-label" style="color:var(--teal);">Predicted Disease Probabilities & Why Flagged</div>
+        <div id="dec-probs-pills" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;"></div>
+        <p id="dec-why-text" style="margin:0;font-size:12.5px;"></p>
+      </div>
+
+      <div style="margin-top:14px;padding:12px;border-radius:10px;background:#fffbeb;border:1px solid #f59e0b;font-size:12px;">
+        <strong>Clinical Disclaimer:</strong> <span id="dec-disclaimer"></span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const fileInput = document.getElementById('qr-file-input');
+    const jsonInput = document.getElementById('qr-json-input');
+    const statusEl = document.getElementById('qr-status');
+    let currentPayload = null;
+
+    // Show active Doctor session ID & Logout handler
+    const activeDocId = sessionStorage.getItem('mr_role') === 'doctor' ? sessionStorage.getItem('mr_user_id') : null;
+    if (activeDocId) {
+      document.getElementById('doc-session-pill').textContent = '🩺 ' + activeDocId;
+    }
+    document.getElementById('btn-doc-logout').onclick = () => {
+      sessionStorage.removeItem('mr_role');
+      sessionStorage.removeItem('mr_user_id');
+      window.location.href = 'index.html';
+    };
+
+    document.getElementById('btn-upload-qr').onclick = () => fileInput.click();
+
+    fileInput.onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      statusEl.style.color = '#0f4c5c';
+      statusEl.textContent = 'Scanning uploaded QR code image...';
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          let code = null;
+          for (const scale of [1, 1.5, 2, 0.5]) {
+            const c = document.createElement('canvas');
+            c.width = Math.max(64, Math.round(img.width * scale));
+            c.height = Math.max(64, Math.round(img.height * scale));
+            const ctx = c.getContext('2d');
+            ctx.imageSmoothingEnabled = false;
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, c.width, c.height);
+            ctx.drawImage(img, 0, 0, c.width, c.height);
+            const data = ctx.getImageData(0, 0, c.width, c.height);
+            code = window.jsQR(data.data, data.width, data.height);
+            if (code && code.data) break;
+          }
+          if (!code || !code.data) {
+            statusEl.style.color = '#991b1b';
+            statusEl.textContent = 'No readable QR code found. Upload a clear MukhaRaksha QR PNG or PDF screenshot.';
+            return;
+          }
+          jsonInput.value = code.data;
+          decodeAndRender(code.data, 'QR decoded successfully from "' + file.name + '"!');
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    };
+
+    document.getElementById('btn-decode-json').onclick = () => decodeAndRender(jsonInput.value, 'JSON decoded!');
+
+    document.getElementById('btn-copy-esanjeevani').onclick = () => {
+      if (!currentPayload) return;
+      const p = currentPayload;
+      const txt = `[MukhaRaksha eSanjeevani Intake]\nToken: ${p.case_id} | Date: ${p.timestamp}\nRisk: ${p.risk_tier} (${Math.round(p.fused_score*100)}%)\nAge Group: ${p.age_group} | Tobacco: ${p.tobacco_years}y | Site: ${p.oral_site}\nTrismus: ${p.trismus_flag}\nTop Conditions: ${(p.top_conditions||[]).map(x=>x.condition+' '+x.pct+'%').join(', ')}\nWhy: ${p.why_predicted||''}`;
+      navigator.clipboard.writeText(txt);
+      statusEl.style.color = '#166534';
+      statusEl.textContent = 'Copied structured intake summary for eSanjeevani!';
+    };
+
+    function decodeAndRender(raw, okMsg) {
+      try {
+        const p = JSON.parse(raw);
+        currentPayload = p;
+        statusEl.style.color = '#166534';
+        statusEl.textContent = okMsg;
+        document.getElementById('decoded-card').classList.remove('hidden');
+        document.getElementById('btn-copy-esanjeevani').classList.remove('hidden');
+        document.getElementById('btn-print-intake').classList.remove('hidden');
+        document.getElementById('dec-meta').textContent = `TOKEN: ${p.case_id} • DATE: ${p.timestamp} • v${p.version || '1.0'}`;
+
+        const badge = document.getElementById('dec-tier-badge');
+        badge.textContent = `${p.risk_tier} RISK (${Math.round((p.fused_score || 0)*100)}%)`;
+        badge.style.background = p.risk_tier === 'HIGH' ? '#991b1b' : p.risk_tier === 'MODERATE' ? '#b45309' : '#166534';
+        badge.style.color = '#fff';
+
+        const fields = [
+          ['Age Group', (p.age_group || 'N/A') + ' yrs'],
+          ['Tobacco / Gutkha', (p.tobacco_years ?? 0) + ' yrs'],
+          ['Anatomical Site', p.oral_site || 'N/A'],
+          ['Ulcer > 14 Days', p.ulcer_14d ? 'YES (Red Flag)' : 'No'],
+          ['Spicy Food Burn', p.spicy_burn ? 'YES' : 'No'],
+          ['Trismus Flag', p.trismus_flag || 'N/A'],
+        ];
+        document.getElementById('dec-fields-grid').innerHTML = fields.map(([k, v]) =>
+          `<div style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:10px;padding:10px;"><div class="field-label" style="margin:0;">${k}</div><div style="font-weight:700;font-size:13px;margin-top:4px;">${v}</div></div>`
+        ).join('');
+
+        const probsBox = document.getElementById('dec-probs-box');
+        if (p.top_conditions && p.top_conditions.length) {
+          probsBox.classList.remove('hidden');
+          document.getElementById('dec-probs-pills').innerHTML = p.top_conditions.map(c =>
+            `<span class="pill mono">${c.condition}: ${c.pct}%</span>`
+          ).join('');
+          document.getElementById('dec-why-text').innerHTML = p.why_predicted ? `<strong>Reasoning:</strong> ${p.why_predicted}` : '';
+        } else {
+          probsBox.classList.add('hidden');
+        }
+        document.getElementById('dec-disclaimer').textContent = p.disclaimer || 'Pre-screening triage only; not a clinical diagnosis.';
+      } catch {
+        statusEl.style.color = '#991b1b';
+        statusEl.textContent = 'Invalid JSON payload.';
+      }
+    }
+
+    // Auto-decode if opened with ?payload=...
+    const urlPayload = new URLSearchParams(window.location.search).get('payload');
+    if (urlPayload) {
+      jsonInput.value = urlPayload;
+      decodeAndRender(urlPayload, 'Loaded directly from MukhaRaksha Referral Card!');
+    }
+  </script>
+</body>
+</html>

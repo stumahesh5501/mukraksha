@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 340" width="420" height="340" style="font-family:Segoe UI,sans-serif;background:#FFFFFF;border-radius:12px;">
+<text x="54" y="26" font-size="14" font-weight="700" fill="#142126">Combined ROC Curve (AUC = 0.977)</text>
+<rect x="54" y="46" width="342" height="246" fill="#FAF9F5" stroke="#E2DCD0"/>
+<line x1="54" y1="292" x2="396" y2="46" stroke="#94A3B8" stroke-dasharray="5,4"/>
+<polyline fill="none" stroke="#0F4C5C" stroke-width="3" points="54.0,292.0 54.0,292.0 54.0,290.4 54.0,287.3 54.0,279.9 54.0,270.9 54.0,264.2 54.0,256.4 54.4,245.5 54.4,228.6 54.9,215.7 54.9,203.2 54.9,183.7 55.3,161.4 56.2,147.3 57.5,130.9 59.3,117.6 62.9,102.3 64.6,91.4 68.6,83.5 73.5,74.2 78.4,66.3 86.8,62.0 94.4,57.7 105.9,51.9 124.5,48.7 142.7,48.0 165.8,47.6 181.3,47.2 198.6,46.0 223.4,46.0 250.1,46.0 267.4,46.0 294.9,46.0 321.9,46.0 340.6,46.0 354.3,46.0 371.2,46.0 396.0,46.0 396.0,46.0 396.0,46.0"/>
+<text x="225.0" y="328" font-size="11" text-anchor="middle" fill="#52626A">False Positive Rate (1 - Specificity)</text>
+<text x="16" y="169.0" font-size="11" text-anchor="middle" fill="#52626A" transform="rotate(-90 16 169.0)">True Positive Rate (Sensitivity)</text>
+</svg>

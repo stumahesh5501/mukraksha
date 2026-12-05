@@ -1,0 +1,258 @@
+dataset,true_class,pred_class,label,fused_score
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.4531
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.8403
+nsr51324_OralDiseases,Benign Gum & Dental Disease,Benign Gum & Dental Disease,0,0.1177
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Leukoplakia (OLK),1,0.7698
+nsr51324_OralDiseases,Benign Mouth Ulcer (Aphthous),Benign Mouth Ulcer (Aphthous),0,0.1558
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Lichen Planus (OLP),1,0.5634
+HRruiH_OPMD,Oral Lichen Planus (OLP),Normal / Healthy Mucosa,1,0.3864
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.2999
+nsr51324_OralDiseases,Benign Gum & Dental Disease,Benign Gum & Dental Disease,0,0.324
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.9637
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Cancer (OSCC),1,0.834
+nsr51324_OralDiseases,Benign Mouth Ulcer (Aphthous),Benign Mouth Ulcer (Aphthous),0,0.0021
+HRruiH_OPMD,Oral Lichen Planus (OLP),Normal / Healthy Mucosa,1,0.4189
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.9973
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Submucous Fibrosis (OSMF),1,0.9987
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Leukoplakia (OLK),1,0.938
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Leukoplakia (OLK),1,0.9724
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Lichen Planus (OLP),1,0.9185
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.9904
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Cancer (OSCC),1,0.8263
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.3051
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.9269
+nsr51324_OralDiseases,Benign Mouth Ulcer (Aphthous),Benign Mouth Ulcer (Aphthous),0,0.0297
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.0108
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.991
+HRruiH_OPMD,Oral Lichen Planus (OLP),Normal / Healthy Mucosa,1,0.514
+nsr51324_OralDiseases,Benign Gum & Dental Disease,Benign Gum & Dental Disease,0,0.4216
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Lichen Planus (OLP),1,0.9711
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Submucous Fibrosis (OSMF),1,0.9852
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Leukoplakia (OLK),1,0.9285
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.9592
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Leukoplakia (OLK),1,0.9383
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.8748
+HRruiH_OPMD,Normal / Healthy Mucosa,Oral Submucous Fibrosis (OSMF),0,0.5463
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.9265
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.0517
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Submucous Fibrosis (OSMF),1,0.8433
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Submucous Fibrosis (OSMF),1,0.9333
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Leukoplakia (OLK),1,0.869
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Leukoplakia (OLK),1,0.9018
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Cancer (OSCC),1,0.8501
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Submucous Fibrosis (OSMF),1,0.9882
+nsr51324_OralDiseases,Benign Gum & Dental Disease,Benign Gum & Dental Disease,0,0.0341
+nsr51324_OralDiseases,Benign Gum & Dental Disease,Benign Gum & Dental Disease,0,0.0354
+HRruiH_OPMD,Normal / Healthy Mucosa,Oral Lichen Planus (OLP),0,0.7583
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Cancer (OSCC),1,0.9634
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Lichen Planus (OLP),1,0.9754
+HRruiH_OPMD,Oral Lichen Planus (OLP),Normal / Healthy Mucosa,1,0.2054
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.871
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Leukoplakia (OLK),1,0.9927
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.998
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Submucous Fibrosis (OSMF),1,0.8568
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Submucous Fibrosis (OSMF),1,0.9036
+nsr51324_OralDiseases,Benign Gum & Dental Disease,Benign Gum & Dental Disease,0,0.0745
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Submucous Fibrosis (OSMF),1,0.5979
+nsr51324_OralDiseases,Benign Gum & Dental Disease,Benign Gum & Dental Disease,0,0.0248
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Cancer (OSCC),1,0.9754
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Cancer (OSCC),1,0.6734
+HRruiH_OPMD,Normal / Healthy Mucosa,Oral Lichen Planus (OLP),0,0.6361
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.9355
+nsr51324_OralDiseases,Benign Mouth Ulcer (Aphthous),Benign Mouth Ulcer (Aphthous),0,0.0024
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Normal / Healthy Mucosa,1,0.4917
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.9386
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.9916
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Submucous Fibrosis (OSMF),1,0.7387
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Submucous Fibrosis (OSMF),1,0.9997
+HRruiH_OPMD,Oral Lichen Planus (OLP),Normal / Healthy Mucosa,1,0.2931
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Cancer (OSCC),1,0.7548
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Leukoplakia (OLK),1,0.9366
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.0885
+nsr51324_OralDiseases,Benign Mouth Ulcer (Aphthous),Benign Gum & Dental Disease,0,0.0067
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.8389
+nsr51324_OralDiseases,Benign Gum & Dental Disease,Benign Gum & Dental Disease,0,0.0147
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.1014
+nsr51324_OralDiseases,Benign Gum & Dental Disease,Normal / Healthy Mucosa,0,0.326
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.4605
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.3354
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Lichen Planus (OLP),1,0.977
+nsr51324_OralDiseases,Benign Gum & Dental Disease,Benign Gum & Dental Disease,0,0.2327
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.9442
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Submucous Fibrosis (OSMF),1,0.9657
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Cancer (OSCC),1,0.84
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Cancer (OSCC),1,0.9514
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Leukoplakia (OLK),1,0.8763
+nsr51324_OralDiseases,Benign Mouth Ulcer (Aphthous),Benign Mouth Ulcer (Aphthous),0,0.0267
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Leukoplakia (OLK),1,0.8569
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Submucous Fibrosis (OSMF),1,0.9568
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.9967
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.0054
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Submucous Fibrosis (OSMF),1,0.9941
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Cancer (OSCC),1,0.995
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Submucous Fibrosis (OSMF),1,0.8896
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.9088
+nsr51324_OralDiseases,Benign Mouth Ulcer (Aphthous),Benign Mouth Ulcer (Aphthous),0,0.2308
+nsr51324_OralDiseases,Benign Mouth Ulcer (Aphthous),Oral Submucous Fibrosis (OSMF),0,0.7454
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.0058
+nsr51324_OralDiseases,Benign Mouth Ulcer (Aphthous),Benign Mouth Ulcer (Aphthous),0,0.0008
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Normal / Healthy Mucosa,1,0.5691
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Cancer (OSCC),1,0.9917
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Submucous Fibrosis (OSMF),1,0.9813
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.8625
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.9879
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.0725
+nsr51324_OralDiseases,Benign Gum & Dental Disease,Benign Gum & Dental Disease,0,0.0011
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.0293
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.9558
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Submucous Fibrosis (OSMF),1,0.6221
+nsr51324_OralDiseases,Benign Gum & Dental Disease,Benign Gum & Dental Disease,0,0.3317
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.9595
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.9699
+nsr51324_OralDiseases,Benign Mouth Ulcer (Aphthous),Benign Mouth Ulcer (Aphthous),0,0.1386
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Submucous Fibrosis (OSMF),1,0.9579
+HRruiH_OPMD,Normal / Healthy Mucosa,Oral Cancer (OSCC),0,0.6576
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Normal / Healthy Mucosa,1,0.1379
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.9953
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Cancer (OSCC),1,0.8033
+nsr51324_OralDiseases,Benign Mouth Ulcer (Aphthous),Benign Mouth Ulcer (Aphthous),0,0.0007
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.8661
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Leukoplakia (OLK),1,0.934
+HRruiH_OPMD,Oral Cancer (OSCC),Benign Gum & Dental Disease,1,0.625
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Submucous Fibrosis (OSMF),1,0.9912
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.1812
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.1764
+nsr51324_OralDiseases,Benign Gum & Dental Disease,Benign Gum & Dental Disease,0,0.147
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Submucous Fibrosis (OSMF),1,0.9889
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.8129
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Submucous Fibrosis (OSMF),1,0.9744
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Submucous Fibrosis (OSMF),1,0.661
+nsr51324_OralDiseases,Benign Gum & Dental Disease,Benign Mouth Ulcer (Aphthous),0,0.0042
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Lichen Planus (OLP),1,0.9332
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.9453
+nsr51324_OralDiseases,Benign Gum & Dental Disease,Benign Gum & Dental Disease,0,0.6137
+nsr51324_OralDiseases,Benign Gum & Dental Disease,Benign Gum & Dental Disease,0,0.4233
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.9329
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Submucous Fibrosis (OSMF),1,0.9849
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Leukoplakia (OLK),1,0.7586
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.9694
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.7021
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Cancer (OSCC),1,0.9947
+nsr51324_OralDiseases,Benign Mouth Ulcer (Aphthous),Benign Mouth Ulcer (Aphthous),0,0.0209
+nsr51324_OralDiseases,Benign Gum & Dental Disease,Benign Gum & Dental Disease,0,0.2956
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Leukoplakia (OLK),1,0.9828
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.8963
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Cancer (OSCC),1,0.9887
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.7675
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.9888
+HRruiH_OPMD,Oral Lichen Planus (OLP),Normal / Healthy Mucosa,1,0.1764
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Leukoplakia (OLK),1,0.994
+nsr51324_OralDiseases,Benign Mouth Ulcer (Aphthous),Benign Mouth Ulcer (Aphthous),0,0.1239
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.7838
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.6806
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Lichen Planus (OLP),1,0.7991
+nsr51324_OralDiseases,Benign Mouth Ulcer (Aphthous),Benign Mouth Ulcer (Aphthous),0,0.0487
+HRruiH_OPMD,Normal / Healthy Mucosa,Oral Leukoplakia (OLK),0,0.7761
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.9967
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.0211
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.4481
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.9807
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Normal / Healthy Mucosa,1,0.2457
+nsr51324_OralDiseases,Benign Gum & Dental Disease,Benign Gum & Dental Disease,0,0.0454
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.3285
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.9856
+nsr51324_OralDiseases,Benign Mouth Ulcer (Aphthous),Benign Mouth Ulcer (Aphthous),0,0.1475
+HRruiH_OPMD,Normal / Healthy Mucosa,Benign Mouth Ulcer (Aphthous),0,0.2449
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Submucous Fibrosis (OSMF),1,0.9793
+nsr51324_OralDiseases,Benign Mouth Ulcer (Aphthous),Benign Mouth Ulcer (Aphthous),0,0.0279
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.0496
+nsr51324_OralDiseases,Benign Gum & Dental Disease,Benign Gum & Dental Disease,0,0.0907
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.9821
+nsr51324_OralDiseases,Benign Gum & Dental Disease,Benign Gum & Dental Disease,0,0.1078
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.2813
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Submucous Fibrosis (OSMF),1,0.7681
+nsr51324_OralDiseases,Benign Gum & Dental Disease,Benign Gum & Dental Disease,0,0.5908
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Submucous Fibrosis (OSMF),1,0.9458
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Lichen Planus (OLP),1,0.8824
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.0903
+nsr51324_OralDiseases,Benign Gum & Dental Disease,Benign Gum & Dental Disease,0,0.0051
+nsr51324_OralDiseases,Benign Gum & Dental Disease,Benign Gum & Dental Disease,0,0.2411
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Leukoplakia (OLK),1,0.99
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.9816
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.949
+HRruiH_OPMD,Normal / Healthy Mucosa,Oral Submucous Fibrosis (OSMF),0,0.7752
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.9647
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Cancer (OSCC),1,0.8967
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.2014
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Cancer (OSCC),1,0.8092
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.0802
+nsr51324_OralDiseases,Benign Gum & Dental Disease,Benign Gum & Dental Disease,0,0.2209
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.9943
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Submucous Fibrosis (OSMF),1,0.7494
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.9921
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.8845
+nsr51324_OralDiseases,Benign Gum & Dental Disease,Benign Gum & Dental Disease,0,0.2603
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Leukoplakia (OLK),1,0.9577
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.9965
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.1131
+HRruiH_OPMD,Normal / Healthy Mucosa,Oral Cancer (OSCC),0,0.6712
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.8518
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Submucous Fibrosis (OSMF),1,0.9966
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.9888
+HRruiH_OPMD,Oral Cancer (OSCC),Normal / Healthy Mucosa,1,0.2517
+nsr51324_OralDiseases,Benign Mouth Ulcer (Aphthous),Benign Mouth Ulcer (Aphthous),0,0.0165
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Leukoplakia (OLK),1,0.802
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.9349
+nsr51324_OralDiseases,Benign Mouth Ulcer (Aphthous),Benign Mouth Ulcer (Aphthous),0,0.0009
+nsr51324_OralDiseases,Benign Gum & Dental Disease,Benign Gum & Dental Disease,0,0.5007
+nsr51324_OralDiseases,Benign Mouth Ulcer (Aphthous),Oral Lichen Planus (OLP),0,0.521
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.0659
+HRruiH_OPMD,Normal / Healthy Mucosa,Oral Lichen Planus (OLP),0,0.846
+nsr51324_OralDiseases,Benign Gum & Dental Disease,Benign Gum & Dental Disease,0,0.2744
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.0129
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Lichen Planus (OLP),1,0.8873
+HRruiH_OPMD,Oral Lichen Planus (OLP),Normal / Healthy Mucosa,1,0.3493
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.6508
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.9608
+nsr51324_OralDiseases,Benign Mouth Ulcer (Aphthous),Benign Mouth Ulcer (Aphthous),0,0.2071
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Submucous Fibrosis (OSMF),1,0.9906
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.0559
+nsr51324_OralDiseases,Benign Mouth Ulcer (Aphthous),Benign Gum & Dental Disease,0,0.093
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Leukoplakia (OLK),1,0.9479
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Submucous Fibrosis (OSMF),1,0.9638
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Submucous Fibrosis (OSMF),1,0.9311
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Submucous Fibrosis (OSMF),1,0.9648
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Submucous Fibrosis (OSMF),1,0.9901
+nsr51324_OralDiseases,Benign Mouth Ulcer (Aphthous),Benign Mouth Ulcer (Aphthous),0,0.0014
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Normal / Healthy Mucosa,1,0.409
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Cancer (OSCC),1,0.9863
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Submucous Fibrosis (OSMF),1,0.9932
+HRruiH_OPMD,Normal / Healthy Mucosa,Oral Cancer (OSCC),0,0.6243
+HRruiH_OPMD,Normal / Healthy Mucosa,Oral Cancer (OSCC),0,0.4955
+nsr51324_OralDiseases,Benign Mouth Ulcer (Aphthous),Benign Mouth Ulcer (Aphthous),0,0.0078
+HRruiH_OPMD,Normal / Healthy Mucosa,Oral Leukoplakia (OLK),0,0.8607
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.9741
+nsr51324_OralDiseases,Benign Mouth Ulcer (Aphthous),Benign Mouth Ulcer (Aphthous),0,0.0164
+nsr51324_OralDiseases,Benign Mouth Ulcer (Aphthous),Benign Mouth Ulcer (Aphthous),0,0.0459
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Cancer (OSCC),1,0.5489
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.7539
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Leukoplakia (OLK),1,0.7448
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.6724
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Leukoplakia (OLK),1,0.7877
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.1761
+HRruiH_OPMD,Normal / Healthy Mucosa,Oral Lichen Planus (OLP),0,0.6601
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Cancer (OSCC),1,0.7079
+HRruiH_OPMD,Normal / Healthy Mucosa,Normal / Healthy Mucosa,0,0.091
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Submucous Fibrosis (OSMF),1,0.9978
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.962
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Cancer (OSCC),1,0.9661
+nsr51324_OralDiseases,Benign Mouth Ulcer (Aphthous),Benign Mouth Ulcer (Aphthous),0,0.0026
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.8796
+HRruiH_OPMD,Oral Leukoplakia (OLK),Oral Leukoplakia (OLK),1,0.9941
+HRruiH_OPMD,Normal / Healthy Mucosa,Oral Submucous Fibrosis (OSMF),0,0.6275
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Submucous Fibrosis (OSMF),1,0.993
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Submucous Fibrosis (OSMF),1,0.9824
+HRruiH_OPMD,Oral Lichen Planus (OLP),Oral Lichen Planus (OLP),1,0.9318
+HRruiH_OPMD,Oral Cancer (OSCC),Oral Cancer (OSCC),1,0.9272
+HRruiH_OPMD,Oral Submucous Fibrosis (OSMF),Oral Submucous Fibrosis (OSMF),1,0.7816
+nsr51324_OralDiseases,Benign Mouth Ulcer (Aphthous),Benign Mouth Ulcer (Aphthous),0,0.0466

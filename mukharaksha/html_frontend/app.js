@@ -38,16 +38,28 @@ const VOICE_PROMPTS = {
     step0: 'Step 1. Answer the five questions, then upload or capture a clear mouth photo.',
     step1: 'Step 2. Look straight at the camera and open your mouth wide for 3 seconds.',
     step3: 'Step 4. Download your anonymized Referral PDF with scannable doctor QR code.',
+    invalid: 'This does not appear to be a clear mouth photo. Please upload a clear oral cavity photo.',
+    low: 'Healthy result. No urgent doctor checkup is needed today. Maintain good oral hygiene and stay tobacco free.',
+    moderate: 'Moderate risk detected. Please schedule a routine Primary Health Centre or dental doctor checkup.',
+    high: 'High risk detected. Please refer this patient to a Primary Health Centre or ENT doctor within 7 days.',
   },
   kn: {
     step0: 'ಹಂತ 1. ಐದು ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ, ನಂತರ ಬಾಯಿಯ ಸ್ಪಷ್ಟ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.',
     step1: 'ಹಂತ 2. ಕ್ಯಾಮೆರಾವನ್ನು ನೇರವಾಗಿ ನೋಡಿ ಮತ್ತು 3 ಸೆಕೆಂಡುಗಳ ಕಾಲ ಬಾಯಿಯನ್ನು ಅಗಲವಾಗಿ ತೆರೆಯಿರಿ.',
     step3: 'ಹಂತ 4. ವೈದ್ಯರ QR ಕೋಡ್ ಹೊಂದಿರುವ ಉಲ್ಲೇಖ ಪಿಡಿಎಫ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.',
+    invalid: 'ಇದು ಬಾಯಿಯ ಸ್ಪಷ್ಟ ಫೋಟೋ ಅಲ್ಲ. ದಯವಿಟ್ಟು ಬಾಯಿಯ ಒಳಭಾಗದ ಸ್ಪಷ್ಟ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.',
+    low: 'ರೋಗಿ ಆರೋಗ್ಯಕರವಾಗಿದ್ದಾರೆ. ಇಂದು ತುರ್ತು ವೈದ್ಯಕೀಯ ತಪಾಸಣೆ ಅಗತ್ಯವಿಲ್ಲ. ತಂಬಾಕಿನಿಂದ ದೂರವಿರಿ.',
+    moderate: 'ಮಧ್ಯಮ ಅಪಾಯ ಕಂಡುಬಂದಿದೆ. ದಯವಿಟ್ಟು ಪ್ರಾಥಮಿಕ ಆರೋಗ್ಯ ಕೇಂದ್ರ ಅಥವಾ ದಂತ ವೈದ್ಯರ ಬಳಿ ತಪಾಸಣೆ ಮಾಡಿಸಿ.',
+    high: 'ಹೆಚ್ಚಿನ ಅಪಾಯ ಕಂಡುಬಂದಿದೆ. ದಯವಿಟ್ಟು 7 ದಿನಗಳ ಒಳಗೆ PHC ಅಥವಾ ENT ವೈದ್ಯರನ್ನು ಭೇಟಿ ಮಾಡಿ.',
   },
   hi: {
     step0: 'चरण 1. पांच सवालों के जवाब दें, फिर मुंह की साफ फोटो अपलोड करें।',
     step1: 'चरण 2. कैमरे की ओर सीधे देखें और 3 सेकंड के लिए मुंह पूरा खोलें।',
     step3: 'चरण 4. डॉक्टर क्यूआर कोड के साथ अपनी रेफरल पीडीएफ डाउनलोड करें।',
+    invalid: 'यह मुंह की साफ फोटो नहीं है। कृपया मुंह के अंदर की साफ फोटो अपलोड करें।',
+    low: 'मरीज स्वस्थ है। आज तत्काल डॉक्टर की जांच की आवश्यकता नहीं है। तंबाकू से दूर रहें।',
+    moderate: 'मध्यम जोखिम पाया गया है। कृपया नजदीकी पीएचसी या दंत चिकित्सक से जांच करवाएं।',
+    high: 'उच्च जोखिम पाया गया है। कृपया 7 दिनों के भीतर पीएचसी या ईएनटी डॉक्टर से मिलें।',
   },
 };
 
@@ -348,9 +360,24 @@ function speak(text, force = false) {
   if (!('speechSynthesis' in window)) return;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = state.lang === 'kn' ? 'kn-IN' : state.lang === 'hi' ? 'hi-IN' : 'en-IN';
+  const targetLang = state.lang === 'kn' ? 'kn-IN' : state.lang === 'hi' ? 'hi-IN' : 'en-IN';
+  u.lang = targetLang;
   u.rate = 0.95;
+
+  // Explicitly select matching Kannada / Hindi / Indian-English browser voice when available
+  const voices = window.speechSynthesis.getVoices() || [];
+  const prefix = state.lang === 'kn' ? 'kn' : state.lang === 'hi' ? 'hi' : 'en-in';
+  const match =
+    voices.find((v) => v.lang.toLowerCase() === targetLang.toLowerCase()) ||
+    voices.find((v) => v.lang.toLowerCase().startsWith(prefix)) ||
+    (state.lang === 'en' ? voices.find((v) => v.lang.toLowerCase().startsWith('en')) : null);
+  if (match) u.voice = match;
+
   window.speechSynthesis.speak(u);
+}
+
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
 }
 
 // ==========================================================================
@@ -777,7 +804,7 @@ function renderStep3Result(res) {
   if (res.risk_tier === 'INVALID_IMAGE' || !res.filter_report.ood_passed) {
     document.getElementById('step3-invalid').classList.remove('hidden');
     document.getElementById('invalid-reason-text').textContent = res.filter_report.rejection_reason || res.clinical_note;
-    speak('This does not appear to be a mouth photo. Please upload a clear oral cavity photo.');
+    speak((VOICE_PROMPTS[state.lang] || VOICE_PROMPTS.en).invalid);
     return;
   }
 
@@ -870,9 +897,12 @@ function renderStep3Result(res) {
   }
 
   const logBtn = document.getElementById('btn-log-camp');
-  logBtn.textContent = 'Save to ASHA Camp Queue';
+  logBtn.textContent = (UI_TEXT[state.lang] || UI_TEXT.en).btnLogCamp;
   logBtn.disabled = false;
-  speak(`${res.risk_tier} risk. ${res.clinical_note}`);
+  const vp = VOICE_PROMPTS[state.lang] || VOICE_PROMPTS.en;
+  if (isHealthy) speak(vp.low);
+  else if (res.risk_tier === 'HIGH') speak(vp.high);
+  else speak(vp.moderate);
 }
 
 // ==========================================================================

@@ -121,12 +121,11 @@ function bindRoleLogin() {
   const ashaToggle = document.getElementById('asha-toggle');
   const headerDocLink = document.getElementById('header-doc-link');
 
-  function openAshaPortal(workerId) {
+  function openAshaPortal() {
     sessionStorage.setItem('mr_role', 'asha');
-    sessionStorage.setItem('mr_user_id', workerId);
     loginView.classList.add('hidden');
     ashaPortal.classList.remove('hidden');
-    userPill.textContent = `👤 ${workerId}`;
+    userPill.textContent = '👤 ASHA Worker';
     userPill.classList.remove('hidden');
     logoutBtn.classList.remove('hidden');
     ashaToggle.classList.remove('hidden');
@@ -135,7 +134,6 @@ function bindRoleLogin() {
 
   function showLoginGate() {
     sessionStorage.removeItem('mr_role');
-    sessionStorage.removeItem('mr_user_id');
     loginView.classList.remove('hidden');
     ashaPortal.classList.add('hidden');
     userPill.classList.add('hidden');
@@ -144,36 +142,14 @@ function bindRoleLogin() {
     headerDocLink.classList.add('hidden');
   }
 
-  // Restore active ASHA session if already logged in
-  if (sessionStorage.getItem('mr_role') === 'asha' && sessionStorage.getItem('mr_user_id')) {
-    openAshaPortal(sessionStorage.getItem('mr_user_id'));
+  if (sessionStorage.getItem('mr_role') === 'asha') {
+    openAshaPortal();
   }
 
-  document.getElementById('btn-login-asha').onclick = () => {
-    const id = (document.getElementById('asha-id-input').value || '').trim();
-    const pin = (document.getElementById('asha-pin-input').value || '').trim();
-    const errEl = document.getElementById('asha-login-err');
-    if (!id || pin.length < 4) {
-      errEl.textContent = 'Enter a valid ASHA Worker ID and 4-digit PIN (Demo: ASHA-KA-101 / 1234).';
-      errEl.classList.remove('hidden');
-      return;
-    }
-    errEl.classList.add('hidden');
-    openAshaPortal(id.toUpperCase());
-  };
+  document.getElementById('btn-login-asha').onclick = () => openAshaPortal();
 
   document.getElementById('btn-login-doctor').onclick = () => {
-    const id = (document.getElementById('doc-id-input').value || '').trim();
-    const pin = (document.getElementById('doc-pin-input').value || '').trim();
-    const errEl = document.getElementById('doc-login-err');
-    if (!id || pin.length < 4) {
-      errEl.textContent = 'Enter a valid Doctor ID and 4-digit PIN (Demo: DOC-PHC-01 / 5678).';
-      errEl.classList.remove('hidden');
-      return;
-    }
-    errEl.classList.add('hidden');
     sessionStorage.setItem('mr_role', 'doctor');
-    sessionStorage.setItem('mr_user_id', id.toUpperCase());
     window.location.href = 'doctor-scan.html';
   };
 

@@ -79,14 +79,10 @@
     const statusEl = document.getElementById('qr-status');
     let currentPayload = null;
 
-    // Show active Doctor session ID & Logout handler
-    const activeDocId = sessionStorage.getItem('mr_role') === 'doctor' ? sessionStorage.getItem('mr_user_id') : null;
-    if (activeDocId) {
-      document.getElementById('doc-session-pill').textContent = '🩺 ' + activeDocId;
-    }
+    // Doctor portal logout handler
+    document.getElementById('doc-session-pill').textContent = '🩺 PHC Doctor';
     document.getElementById('btn-doc-logout').onclick = () => {
       sessionStorage.removeItem('mr_role');
-      sessionStorage.removeItem('mr_user_id');
       window.location.href = 'index.html';
     };
 

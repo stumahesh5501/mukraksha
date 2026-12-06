@@ -525,7 +525,14 @@ function goToStep(idx) {
   const vp = VOICE_PROMPTS[state.lang];
   if (idx === 0) speak(vp.step0);
   if (idx === 1) speak(vp.step1);
-  if (idx === 3) { renderStep4Qr(); speak(vp.step3); }
+  if (idx === 3) {
+    renderStep4Qr();
+    const iframe = document.getElementById('osm-map-iframe');
+    if (iframe && (!iframe.src || iframe.src === 'about:blank')) {
+      iframe.src = iframe.dataset.defaultSrc;
+    }
+    speak(vp.step3);
+  }
 }
 
 // ==========================================================================

@@ -3,8 +3,13 @@
    Connects directly to your Trained 7-Class PyTorch FastAPI Backend (port 8000)
    ========================================================================== */
 
-// Same-origin when served by FastAPI on http://127.0.0.1:8000 (falls back if opened directly as file://)
-const API_BASE = window.location.protocol === 'file:' ? 'http://127.0.0.1:8000' : '';
+// Same-origin when served by FastAPI on port 8000; otherwise point to local FastAPI backend (e.g. VS Code Live Server on :5500 or file://)
+const API_BASE =
+  window.location.protocol === 'file:' ||
+  ((window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') &&
+    window.location.port !== '8000')
+    ? 'http://127.0.0.1:8000'
+    : '';
 const CAMP_STORAGE_KEY = 'mukharaksha_html_camp_v1';
 
 // Application State
